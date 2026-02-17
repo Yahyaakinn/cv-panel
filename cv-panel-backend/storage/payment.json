@@ -1,0 +1,14 @@
+[
+  {
+    "id": "pay_001",
+    "paymentId": "1708000000000",
+    "userEmail": "test@mail.com",
+    "plan": "premium",
+    "amount": 99,
+    "currency": "TRY",
+    "status": "success",
+    "provider": "fake",
+    "cvId": "cv_001",
+    "createdAt": "2026-02-15T10:05:00.000Z"
+  }
+]

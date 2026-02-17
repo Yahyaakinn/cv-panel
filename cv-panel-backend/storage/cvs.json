@@ -1,0 +1,37 @@
+[
+  {
+    "id": "cv_001",
+    "userEmail": "test@mail.com",
+    "template": "modern",
+    "language": "tr",
+    "personal": {
+      "firstName": "Ahmet",
+      "lastName": "Yılmaz",
+      "title": "Frontend Developer",
+      "email": "test@mail.com",
+      "phone": "+90 555 555 55 55",
+      "city": "İstanbul",
+      "about": "React ve modern web teknolojileriyle çalışan yazılım geliştirici."
+    },
+    "experience": [
+      {
+        "company": "ABC Yazılım",
+        "position": "Frontend Developer",
+        "startDate": "2022-01-01",
+        "endDate": null,
+        "description": "React, TypeScript ve Vite ile projeler geliştirdim."
+      }
+    ],
+    "education": [
+      {
+        "school": "İstanbul Üniversitesi",
+        "department": "Bilgisayar Mühendisliği",
+        "startDate": "2018-09-01",
+        "endDate": "2022-06-01"
+      }
+    ],
+    "skills": ["React", "TypeScript", "CSS", "HTML"],
+    "isPremium": false,
+    "createdAt": "2026-02-15T10:00:00.000Z"
+  }
+]

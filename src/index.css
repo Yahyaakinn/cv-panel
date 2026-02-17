@@ -1,0 +1,217 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+/* PAGE WRAPPER */
+#root {
+  min-height: 100vh;
+}
+
+/* =========================
+   STEP HEADER (GREEN AREA)
+========================= */
+.step-header {
+  background: #32c56a;
+  color: #fff;
+  padding: 40px 0 60px;
+  text-align: center;
+}
+
+.step-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+/* STEPPER */
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.step {
+  background: #a7f3d0;
+  color: #065f46;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.step.active {
+  background: #6366f1;
+  color: #fff;
+}
+
+.line {
+  width: 40px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+}
+
+/* =========================
+   MAIN CARD
+========================= */
+.card {
+  background: #fff;
+  max-width: 900px;
+  margin: -40px auto 40px;
+  padding: 32px;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================
+   INPUTS
+========================= */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+
+/* GRID */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* =========================
+   ACCORDION (EXPERIENCE)
+========================= */
+.accordion {
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.accordion-header {
+  background: #f9fafb;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.accordion-body {
+  padding: 16px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.save-btn {
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  padding: 8px 14px;
+  border-radius: 4px;
+}
+
+.add-section {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px dashed #9ca3af;
+  background: none;
+  border-radius: 6px;
+  color: #374151;
+}
+
+/* =========================
+   FOOTER NAV
+========================= */
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 60px;
+}
+
+.next-btn {
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 6px;
+  font-size: 16px;
+  box-shadow: 0 6px 14px rgba(99, 102, 241, 0.4);
+}
+
+.next-btn:hover {
+  background: #4f46e5;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    margin: -30px 16px 40px;
+    padding: 20px;
+  }
+}.section {
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.section-header {
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.section-body {
+  padding: 18px;
+}
+
+.save-btn {
+  background: #e5e7eb;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
