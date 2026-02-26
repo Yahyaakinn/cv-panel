@@ -11,22 +11,56 @@ export default function PreviewPage() {
   const isPremium = useCVStore((s) => s.isPremium);
 
   const handleDownloadClick = async () => {
-    const element = document.getElementById("cv-root");
-    if (!element) return;
+    try {
+      const element = document.getElementById("cv-root");
+      if (!element) return;
 
-    const canvas = await html2canvas(element, {
-      scale: 2,
-      useCORS: true,
-    });
+      const canvas = await html2canvas(element, {
+        scale: 3, // yüksek kalite
+        useCORS: true,
+        scrollY: -window.scrollY,
+        backgroundColor: "#ffffff",
+      });
 
-    const imgData = canvas.toDataURL("image/png");
+      const imgData = canvas.toDataURL("image/png");
 
-    const pdf = new jsPDF("p", "mm", "a4");
-    const pdfWidth = 210;
-    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+      const pdf = new jsPDF("p", "mm", "a4");
+      const pdfWidth = 210;
+      const pdfHeight = 297;
 
-    pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
-    pdf.save("cv.pdf");
+      const imgWidth = pdfWidth;
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+      let heightLeft = imgHeight;
+      let position = 0;
+
+      // İlk sayfa
+      pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+      heightLeft -= pdfHeight;
+
+      // Ek sayfalar
+      while (heightLeft > 0) {
+        position = heightLeft - imgHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+        heightLeft -= pdfHeight;
+      }
+
+      // Premium değilse watermark bas
+      if (!isPremium) {
+        pdf.setTextColor(200, 200, 200);
+        pdf.setFontSize(40);
+        pdf.text("CVWizard", 105, 150, {
+          align: "center",
+          angle: 45,
+        });
+      }
+
+      pdf.save("cv.pdf");
+    } catch (error) {
+      console.error("PDF oluşturma hatası:", error);
+      alert("PDF oluşturulurken hata oluştu.");
+    }
   };
 
   return (
@@ -48,8 +82,8 @@ export default function PreviewPage() {
           boxShadow: "0 10px 30px rgba(0,0,0,0.15)",
         }}
       >
-        {/* 🔥 WATERMARK (şimdilik kapalı test için) */}
-        {/* {!isPremium && <Watermark />} */}
+        {/* Premium değilse görsel watermark */}
+        {!isPremium && <Watermark />}
 
         <TemplateRenderer />
       </div>

@@ -2,9 +2,9 @@ type TemplateItem = {
   id: string;
   name: string;
   preview?: string;
-  description: string;
-  structure: string[];
-  suitableFor: string[];
+  description?: string;
+  structure?: string[];
+  suitableFor?: string[];
 };
 
 type Props = {
@@ -18,58 +18,113 @@ export default function TemplateCard({
   selected,
   onSelect,
 }: Props) {
+  const {
+    name,
+    preview,
+    description,
+    structure = [],
+    suitableFor = [],
+  } = template;
+
   return (
     <div
       onClick={onSelect}
       style={{
-        border: selected ? "2px solid #6366f1" : "1px solid #e5e7eb",
-        borderRadius: 12,
+        border: selected ? "2px solid #06b6d4" : "1px solid #1f2937",
+        borderRadius: 16,
         padding: 16,
         cursor: "pointer",
-        background: "#fff",
+        background: "#111827",
         boxShadow: selected
-          ? "0 10px 30px rgba(99,102,241,0.25)"
-          : "0 6px 16px rgba(0,0,0,0.08)",
-        transition: "0.2s",
+          ? "0 12px 32px rgba(6,182,212,0.35)"
+          : "0 4px 16px rgba(0,0,0,0.12)",
+        transition: "all 0.3s ease",
       }}
     >
-      {/* PREVIEW */}
-      {template.preview && (
+      {/* ===== PREVIEW ===== */}
+      {preview ? (
         <img
-          src={template.preview}
-          alt={template.name}
+          src={preview}
+          alt={name}
           style={{
             width: "100%",
-            borderRadius: 8,
+            height: 200,
+            borderRadius: 12,
             marginBottom: 12,
             objectFit: "cover",
+            background: "#1e293b",
+            transition: "transform 0.3s, box-shadow 0.3s",
           }}
         />
+      ) : (
+        <div
+          style={{
+            height: 200,
+            borderRadius: 12,
+            marginBottom: 12,
+            background: "#1e293b",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: 14,
+            color: "#94a3b8",
+            fontWeight: 500,
+          }}
+        >
+          Önizleme Yok
+        </div>
       )}
 
-      {/* TITLE */}
-      <h3 style={{ marginBottom: 6 }}>{template.name}</h3>
+      {/* ===== TITLE ===== */}
+      <h3
+        style={{
+          marginBottom: 6,
+          fontSize: 18,
+          fontWeight: 600,
+          background: selected
+            ? "linear-gradient(90deg, #2563eb, #06b6d4)"
+            : "none",
+          WebkitBackgroundClip: selected ? "text" : "unset",
+          WebkitTextFillColor: selected ? "transparent" : "#ffffff",
+          color: selected ? undefined : "#ffffff",
+          transition: "all 0.3s ease",
+        }}
+      >
+        {name}
+      </h3>
 
-      <p style={{ fontSize: 14, color: "#475569" }}>
-        {template.description}
-      </p>
+      {/* ===== DESCRIPTION ===== */}
+      {description && (
+        <p style={{ fontSize: 14, color: "#94a3b8", marginBottom: 10 }}>
+          {description}
+        </p>
+      )}
 
-      {/* STRUCTURE */}
-      {template.structure.length > 0 && (
-        <ul style={{ fontSize: 13, marginTop: 10 }}>
-          {template.structure.map((s) => (
+      {/* ===== STRUCTURE ===== */}
+      {structure.length > 0 && (
+        <ul
+          style={{
+            fontSize: 13,
+            marginTop: 6,
+            paddingLeft: 16,
+            color: "#cbd5e1",
+          }}
+        >
+          {structure.map((s) => (
             <li key={s}>• {s}</li>
           ))}
         </ul>
       )}
 
-      {/* SUITABLE */}
-      {template.suitableFor.length > 0 && (
-        <div style={{ marginTop: 10, fontSize: 12 }}>
+      {/* ===== SUITABLE FOR ===== */}
+      {suitableFor.length > 0 && (
+        <div style={{ marginTop: 10, fontSize: 12, color: "#94a3b8" }}>
           <strong>Uygun:</strong>
-          {template.suitableFor.map((s) => (
-            <div key={s}>✔ {s}</div>
-          ))}
+          <div style={{ marginTop: 4 }}>
+            {suitableFor.map((s) => (
+              <div key={s}>✔ {s}</div>
+            ))}
+          </div>
         </div>
       )}
     </div>

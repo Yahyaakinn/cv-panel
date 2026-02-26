@@ -1,0 +1,159 @@
+/* ===== ROOT VARIABLES ===== */
+:root {
+  --bg-page: #f3f4f6;
+  --bg-card: #ffffff;
+  --border-color: #d1d5db;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --accent: #6366f1;
+  --accent-light: #06b6d4;
+}
+
+/* ===== PAGE ===== */
+.personal-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+  padding: 16px;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* ===== CARD ===== */
+.personal-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-card);
+  border-radius: 24px;
+  padding: 32px 28px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  animation: fadeUp 0.4s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.personal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== TITLE ===== */
+.personal-card h1 {
+  margin-bottom: 28px;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  background-clip: text;            
+  -webkit-background-clip: text;    
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== LABEL + INPUT ===== */
+.personal-card label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+
+.personal-card input,
+.personal-card textarea {
+  margin-top: 6px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  font-size: 15px;
+  background: #ffffff;
+  color: var(--text-primary);
+  transition: 0.2s;
+}
+
+.personal-card input:focus,
+.personal-card textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.3);
+}
+
+.personal-card textarea {
+  resize: none;
+  min-height: 100px;
+}
+
+/* ===== BUTTON ===== */
+.personal-card .next-btn {
+  width: 100%;
+  margin-top: 24px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+}
+
+.personal-card .next-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.45);
+}
+
+/* ===== PROFILE IMAGE ===== */
+.personal-card img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent);
+  margin: 12px auto;
+  display: block;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.personal-card img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.25);
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .personal-card {
+    padding: 26px 20px;
+  }
+
+  .personal-card h1 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .personal-card {
+    padding: 22px 16px;
+    border-radius: 18px;
+  }
+
+  .personal-card h1 {
+    font-size: 22px;
+  }
+
+  .personal-card .next-btn {
+    padding: 14px;
+  }
+}

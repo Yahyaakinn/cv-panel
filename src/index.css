@@ -1,31 +1,73 @@
-/* RESET */
+/* ================= RESET ================= */
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
-/* BODY */
+html, body, #root {
+  height: 100%;
+}
+
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, Helvetica, Arial, sans-serif;
-  background: #f3f4f6;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f3f4f6; /* Açık arka plan */
+  color: #111827; /* Koyu metin */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ================= FORM ELEMANLARI ================= */
+input,
+textarea,
+select {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
   color: #111827;
+  padding: 10px;
+  border-radius: 6px;
+  width: 100%;
+  font-size: 14px;
 }
 
-/* PAGE WRAPPER */
-#root {
-  min-height: 100vh;
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 5px rgba(99, 102, 241, 0.3);
 }
 
-/* =========================
-   STEP HEADER (GREEN AREA)
-========================= */
+/* ================= BUTTONS ================= */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.next-btn {
+  background: linear-gradient(135deg, #6366f1, #06b6d4);
+  color: #ffffff;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 6px 14px rgba(99, 102, 241, 0.35);
+}
+
+.next-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.45);
+}
+
+/* ================= STEP HEADER ================= */
 .step-header {
-  background: #32c56a;
-  color: #fff;
+  background: linear-gradient(90deg, #6366f1, #06b6d4);
+  color: #ffffff;
   padding: 40px 0 60px;
   text-align: center;
+  border-radius: 0 0 24px 24px;
 }
 
 .step-header h1 {
@@ -34,7 +76,6 @@ body {
   margin-bottom: 24px;
 }
 
-/* STEPPER */
 .stepper {
   display: flex;
   align-items: center;
@@ -43,8 +84,8 @@ body {
 }
 
 .step {
-  background: #a7f3d0;
-  color: #065f46;
+  background: #e0f2fe;
+  color: #0369a1;
   padding: 8px 14px;
   border-radius: 20px;
   font-size: 14px;
@@ -62,136 +103,26 @@ body {
   border-radius: 4px;
 }
 
-/* =========================
-   MAIN CARD
-========================= */
+/* ================= MAIN CARD ================= */
 .card {
-  background: #fff;
+  background: #ffffff;
   max-width: 900px;
   margin: -40px auto 40px;
   padding: 32px;
-  border-radius: 8px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
 }
 
-/* =========================
-   INPUTS
-========================= */
-input,
-textarea,
-select {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 4px;
-  font-size: 14px;
-  margin-bottom: 12px;
-}
-
-textarea {
-  resize: vertical;
-  min-height: 90px;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-  outline: none;
-  border-color: #6366f1;
-}
-
-/* GRID */
+/* ================= GRID ================= */
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
 }
 
-/* =========================
-   ACCORDION (EXPERIENCE)
-========================= */
-.accordion {
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
-  margin-bottom: 16px;
-  overflow: hidden;
-}
-
-.accordion-header {
-  background: #f9fafb;
-  padding: 14px 16px;
-  display: flex;
-  justify-content: space-between;
-  cursor: pointer;
-  font-weight: 500;
-}
-
-.accordion-body {
-  padding: 16px;
-}
-
-/* =========================
-   BUTTONS
-========================= */
-button {
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.save-btn {
-  background: #f3f4f6;
-  border: 1px solid #d1d5db;
-  padding: 8px 14px;
-  border-radius: 4px;
-}
-
-.add-section {
-  width: 100%;
-  margin-top: 16px;
-  padding: 12px;
-  border: 1px dashed #9ca3af;
-  background: none;
-  border-radius: 6px;
-  color: #374151;
-}
-
-/* =========================
-   FOOTER NAV
-========================= */
-.footer-nav {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 60px;
-}
-
-.next-btn {
-  background: #6366f1;
-  color: #fff;
-  border: none;
-  padding: 14px 28px;
-  border-radius: 6px;
-  font-size: 16px;
-  box-shadow: 0 6px 14px rgba(99, 102, 241, 0.4);
-}
-
-.next-btn:hover {
-  background: #4f46e5;
-}
-
-/* =========================
-   RESPONSIVE
-========================= */
-@media (max-width: 768px) {
-  .grid-2 {
-    grid-template-columns: 1fr;
-  }
-
-  .card {
-    margin: -30px 16px 40px;
-    padding: 20px;
-  }
-}.section {
-  background: white;
+/* ================= ACCORDION / SECTIONS ================= */
+.section {
+  background: #ffffff;
   border-radius: 12px;
   margin-bottom: 20px;
   box-shadow: 0 6px 18px rgba(0,0,0,0.08);
@@ -202,7 +133,7 @@ button {
   display: flex;
   justify-content: space-between;
   cursor: pointer;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .section-body {
@@ -214,4 +145,80 @@ button {
   border: none;
   padding: 8px 14px;
   border-radius: 6px;
+}
+
+/* ================= FOOTER NAV ================= */
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 60px;
+}
+
+/* ================= SCROLLBAR ================= */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ================= CV ROOT ALANI ================= */
+#cv-root {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* ================= PRINT ================= */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body, #cv-root {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  button {
+    display: none !important;
+  }
+
+  * {
+    box-shadow: none !important;
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    margin: -30px 16px 40px;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    margin: -20px 12px 40px;
+    padding: 16px;
+    border-radius: 10px;
+  }
+
+  .next-btn {
+    padding: 12px;
+    width: 100%;
+  }
 }

@@ -1,19 +1,112 @@
+/* ================= RESET ================= */
 * {
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  font-family: Inter, system-ui, sans-serif;
-  background: #0f0f0f;
-  color: #fff;
+html, body, #root {
+  height: 100%;
 }
 
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f3f4f6; /* Açık arka plan */
+  color: #111827; /* Koyu metin */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ================= FORM ELEMANLARI ================= */
 input,
-textarea {
-  background: #1a1a1a;
-  border: 1px solid #333;
-  color: #fff;
+textarea,
+select {
+  background: #ffffff; /* Açık zemin */
+  border: 1px solid #d1d5db;
+  color: #111827;
   padding: 10px;
   border-radius: 6px;
+  width: 100%;
+  font-size: 14px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 5px rgba(99, 102, 241, 0.3);
+}
+
+/* ================= BUTTON RESET ================= */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+/* ================= BUTTON STYLES ================= */
+.next-btn {
+  background: linear-gradient(135deg, #6366f1, #06b6d4);
+  color: #ffffff;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 14px rgba(99, 102, 241, 0.35);
+}
+
+.next-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.45);
+}
+
+/* ================= CV ROOT ALANI ================= */
+#cv-root {
+  background: #ffffff; /* PDF ve CV çıktıları için beyaz */
+  color: #000000;
+}
+
+/* ================= SCROLLBAR ================= */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ================= PRINT (ÇOK ÖNEMLİ) ================= */
+@media print {
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  #cv-root {
+    box-shadow: none !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Butonları gizle */
+  button {
+    display: none !important;
+  }
+
+  /* Gereksiz gölgeleri kaldır */
+  * {
+    box-shadow: none !important;
+  }
 }

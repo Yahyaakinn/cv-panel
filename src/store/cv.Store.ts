@@ -24,10 +24,10 @@ export interface PersonalInfo {
 export interface ExperienceItem {
   id: string;
   company: string;
-  position: string;
-  startDate: string;
-  endDate: string;
-  description: string;
+  position?: string;
+  startDate?: string;
+  endDate?: string;
+  description?: string;
 }
 
 /* ========= EDUCATION ========= */
@@ -35,10 +35,10 @@ export interface EducationItem {
   id: string;
   school: string;
   department: string;
-  startDate: string;
-  endDate: string;
+  startDate?: string;
+  endDate?: string;
   description?: string;
-  diplomaGrade?: string;
+  diplomaGrade?: string; // artık opsiyonel
 }
 
 /* ========= CERTIFICATE ========= */
@@ -52,23 +52,24 @@ export interface CertificateItem {
 /* ========= PROJECT ========= */
 export interface ProjectItem {
   id: string;
-  name: string;
-  description: string;
-  link?: string;
+  title?: string;
+  description?: string;
+  link?: string; // artık opsiyonel
 }
 
 /* ========= PORTFOLIO ========= */
 export interface PortfolioItem {
   id: string;
-  title: string;
-  url: string;
+  title?: string;
+  link?: string; // artık opsiyonel
 }
 
 /* ========= REFERENCE ========= */
 export interface ReferenceItem {
   id: string;
   name: string;
-  company: string;
+  company?: string;
+  position?: string; // artık opsiyonel
   contact?: string;
 }
 
@@ -100,6 +101,12 @@ export interface ExtraItem {
   value: string;
 }
 
+/* ========= LICENSES ========= */
+export interface LicenseItem {
+  type: string;
+  year?: string;
+}
+
 /* ========= TEMPLATE ========= */
 export type TemplateType =
   | "modern"
@@ -113,96 +120,78 @@ export type TemplateType =
 
 /* ========= STATE ========= */
 interface CVState {
-  /* PREMIUM */
   isPremium: boolean;
   setPremium: (v: boolean) => void;
 
-  /* CORE */
   personal: PersonalInfo;
   about: string;
 
-  /* TIMELINE */
   experience: ExperienceItem[];
   education: EducationItem[];
   projects: ProjectItem[];
 
-  /* LIST */
   skills: string[];
   languages: string[];
   certificates: CertificateItem[];
 
-  /* EXTRA */
   portfolio: PortfolioItem[];
   references: ReferenceItem[];
   drivingLicense: DrivingLicense;
   military: MilitaryService;
   preferences: Preferences;
   extras: ExtraItem[];
+  licenses: LicenseItem[];
 
-  /* WORK TYPE (EKLENDİ) */
   workType?: string;
   setWorkType: (v: string) => void;
 
-  /* TEMPLATE */
   template: TemplateType;
   setTemplate: (v: TemplateType) => void;
 
-  /* BASIC */
   setPersonal: (data: Partial<PersonalInfo>) => void;
   setAbout: (v: string) => void;
   setSkills: (v: string[]) => void;
   setLanguages: (v: string[]) => void;
 
-  /* EXPERIENCE */
   addExperience: () => void;
   updateExperience: (id: string, data: Partial<ExperienceItem>) => void;
   removeExperience: (id: string) => void;
 
-  /* EDUCATION */
   addEducation: () => void;
   updateEducation: (id: string, data: Partial<EducationItem>) => void;
   removeEducation: (id: string) => void;
 
-  /* PROJECT */
   addProject: () => void;
   updateProject: (id: string, data: Partial<ProjectItem>) => void;
   removeProject: (id: string) => void;
 
-  /* CERTIFICATE */
   addCertificate: () => void;
   updateCertificate: (id: string, data: Partial<CertificateItem>) => void;
   removeCertificate: (id: string) => void;
 
-  /* PORTFOLIO */
   addPortfolio: () => void;
   updatePortfolio: (id: string, data: Partial<PortfolioItem>) => void;
   removePortfolio: (id: string) => void;
 
-  /* REFERENCE */
   addReference: () => void;
   updateReference: (id: string, data: Partial<ReferenceItem>) => void;
   removeReference: (id: string) => void;
 
-  /* DRIVING */
   setDrivingLicense: (data: DrivingLicense) => void;
-
-  /* MILITARY */
   setMilitary: (data: Partial<MilitaryService>) => void;
-
-  /* PREFERENCES */
   setPreferences: (data: Partial<Preferences>) => void;
 
-  /* EXTRAS */
   addExtra: () => void;
   updateExtra: (id: string, data: Partial<ExtraItem>) => void;
   removeExtra: (id: string) => void;
 
-  /* RESET */
+  addLicense: (data: LicenseItem) => void;
+  removeLicense: (type: string) => void;
+
   resetCV: () => void;
 }
 
 /* ========= INITIAL ========= */
-
 const initialPersonal: PersonalInfo = {
   fullName: "",
   lastName: "",
@@ -215,7 +204,6 @@ const initialPersonal: PersonalInfo = {
 };
 
 /* ========= STORE ========= */
-
 export const useCVStore = create<CVState>()(
   persist(
     (set) => ({
@@ -245,19 +233,15 @@ export const useCVStore = create<CVState>()(
 
       preferences: {},
       extras: [],
+      licenses: [],
 
-      /* WORK TYPE (EKLENDİ) */
       workType: "",
-      setWorkType: (v) =>
-        set(() => ({
-          workType: v,
-        })),
+      setWorkType: (v) => set({ workType: v }),
 
       template: "modern",
       setTemplate: (v) => set({ template: v }),
 
-      setPersonal: (data) =>
-        set((s) => ({ personal: { ...s.personal, ...data } })),
+      setPersonal: (data) => set((s) => ({ personal: { ...s.personal, ...data } })),
       setAbout: (v) => set({ about: v }),
       setSkills: (v) => set({ skills: v }),
       setLanguages: (v) => set({ languages: v }),
@@ -266,158 +250,66 @@ export const useCVStore = create<CVState>()(
         set((s) => ({
           experience: [
             ...s.experience,
-            {
-              id: uuid(),
-              company: "",
-              position: "",
-              startDate: "",
-              endDate: "",
-              description: "",
-            },
+            { id: uuid(), company: "", position: "", startDate: "", endDate: "", description: "" },
           ],
         })),
-
       updateExperience: (id, data) =>
-        set((s) => ({
-          experience: s.experience.map((e) =>
-            e.id === id ? { ...e, ...data } : e
-          ),
-        })),
-
+        set((s) => ({ experience: s.experience.map((e) => (e.id === id ? { ...e, ...data } : e)) })),
       removeExperience: (id) =>
-        set((s) => ({
-          experience: s.experience.filter((e) => e.id !== id),
-        })),
+        set((s) => ({ experience: s.experience.filter((e) => e.id !== id) })),
 
       addEducation: () =>
         set((s) => ({
           education: [
             ...s.education,
-            {
-              id: uuid(),
-              school: "",
-              department: "",
-              startDate: "",
-              endDate: "",
-              description: "",
-              diplomaGrade: "",
-            },
+            { id: uuid(), school: "", department: "", startDate: "", endDate: "", description: "", diplomaGrade: "" },
           ],
         })),
-
       updateEducation: (id, data) =>
-        set((s) => ({
-          education: s.education.map((e) =>
-            e.id === id ? { ...e, ...data } : e
-          ),
-        })),
-
+        set((s) => ({ education: s.education.map((e) => (e.id === id ? { ...e, ...data } : e)) })),
       removeEducation: (id) =>
-        set((s) => ({
-          education: s.education.filter((e) => e.id !== id),
-        })),
+        set((s) => ({ education: s.education.filter((e) => e.id !== id) })),
 
       addProject: () =>
         set((s) => ({
-          projects: [
-            ...s.projects,
-            { id: uuid(), name: "", description: "", link: "" },
-          ],
+          projects: [...s.projects, { id: uuid(), title: "", description: "", link: "" }],
         })),
-
       updateProject: (id, data) =>
-        set((s) => ({
-          projects: s.projects.map((p) =>
-            p.id === id ? { ...p, ...data } : p
-          ),
-        })),
-
-      removeProject: (id) =>
-        set((s) => ({
-          projects: s.projects.filter((p) => p.id !== id),
-        })),
+        set((s) => ({ projects: s.projects.map((p) => (p.id === id ? { ...p, ...data } : p)) })),
+      removeProject: (id) => set((s) => ({ projects: s.projects.filter((p) => p.id !== id) })),
 
       addCertificate: () =>
         set((s) => ({
-          certificates: [
-            ...s.certificates,
-            { id: uuid(), title: "", organization: "", year: "" },
-          ],
+          certificates: [...s.certificates, { id: uuid(), title: "", organization: "", year: "" }],
         })),
-
       updateCertificate: (id, data) =>
-        set((s) => ({
-          certificates: s.certificates.map((c) =>
-            c.id === id ? { ...c, ...data } : c
-          ),
-        })),
-
+        set((s) => ({ certificates: s.certificates.map((c) => (c.id === id ? { ...c, ...data } : c)) })),
       removeCertificate: (id) =>
-        set((s) => ({
-          certificates: s.certificates.filter((c) => c.id !== id),
-        })),
+        set((s) => ({ certificates: s.certificates.filter((c) => c.id !== id) })),
 
       addPortfolio: () =>
-        set((s) => ({
-          portfolio: [...s.portfolio, { id: uuid(), title: "", url: "" }],
-        })),
-
+        set((s) => ({ portfolio: [...s.portfolio, { id: uuid(), title: "", link: "" }] })),
       updatePortfolio: (id, data) =>
-        set((s) => ({
-          portfolio: s.portfolio.map((p) =>
-            p.id === id ? { ...p, ...data } : p
-          ),
-        })),
-
-      removePortfolio: (id) =>
-        set((s) => ({
-          portfolio: s.portfolio.filter((p) => p.id !== id),
-        })),
+        set((s) => ({ portfolio: s.portfolio.map((p) => (p.id === id ? { ...p, ...data } : p)) })),
+      removePortfolio: (id) => set((s) => ({ portfolio: s.portfolio.filter((p) => p.id !== id) })),
 
       addReference: () =>
-        set((s) => ({
-          references: [
-            { id: uuid(), name: "", company: "", contact: "" },
-            ...s.references,
-          ],
-        })),
-
+        set((s) => ({ references: [{ id: uuid(), name: "", company: "", position: "", contact: "" }, ...s.references] })),
       updateReference: (id, data) =>
-        set((s) => ({
-          references: s.references.map((r) =>
-            r.id === id ? { ...r, ...data } : r
-          ),
-        })),
-
+        set((s) => ({ references: s.references.map((r) => (r.id === id ? { ...r, ...data } : r)) })),
       removeReference: (id) =>
-        set((s) => ({
-          references: s.references.filter((r) => r.id !== id),
-        })),
+        set((s) => ({ references: s.references.filter((r) => r.id !== id) })),
 
       setDrivingLicense: (data) => set({ drivingLicense: data }),
+      setMilitary: (data) => set((s) => ({ military: { ...s.military, ...data } })),
+      setPreferences: (data) => set((s) => ({ preferences: { ...s.preferences, ...data } })),
 
-      setMilitary: (data) =>
-        set((s) => ({ military: { ...s.military, ...data } })),
+      addExtra: () => set((s) => ({ extras: [...s.extras, { id: uuid(), title: "", value: "" }] })),
+      updateExtra: (id, data) => set((s) => ({ extras: s.extras.map((x) => (x.id === id ? { ...x, ...data } : x)) })),
+      removeExtra: (id) => set((s) => ({ extras: s.extras.filter((x) => x.id !== id) })),
 
-      setPreferences: (data) =>
-        set((s) => ({ preferences: { ...s.preferences, ...data } })),
-
-      addExtra: () =>
-        set((s) => ({
-          extras: [...s.extras, { id: uuid(), title: "", value: "" }],
-        })),
-
-      updateExtra: (id, data) =>
-        set((s) => ({
-          extras: s.extras.map((x) =>
-            x.id === id ? { ...x, ...data } : x
-          ),
-        })),
-
-      removeExtra: (id) =>
-        set((s) => ({
-          extras: s.extras.filter((x) => x.id !== id),
-        })),
+      addLicense: (data) => set((s) => ({ licenses: [...s.licenses, data] })),
+      removeLicense: (type) => set((s) => ({ licenses: s.licenses.filter((l) => l.type !== type) })),
 
       resetCV: () =>
         set({
@@ -432,19 +324,14 @@ export const useCVStore = create<CVState>()(
           portfolio: [],
           references: [],
           drivingLicense: { hasLicense: false, types: [] },
-          military: {
-            status: "Yapılmadı",
-            defermentDate: "",
-            description: "",
-          },
+          military: { status: "Yapılmadı", defermentDate: "", description: "" },
           preferences: {},
           extras: [],
+          licenses: [],
+          workType: "",
           template: "modern",
         }),
     }),
-    {
-      name: "cv-store",
-      version: 4,
-    }
+    { name: "cv-store", version: 4 }
   )
 );
