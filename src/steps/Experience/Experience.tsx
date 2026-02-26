@@ -295,13 +295,7 @@ export default function Experience() {
 
           {projects.map((p) => (
             <div className="card" key={p.id}>
-              <input
-                placeholder="Proje Adı"
-                value={p.name}
-                onChange={(e) =>
-                  updateProject(p.id, { name: e.target.value })
-                }
-              />
+      
               <textarea
                 placeholder="Açıklama"
                 value={p.description}
@@ -340,13 +334,7 @@ export default function Experience() {
                   updatePortfolio(p.id, { title: e.target.value })
                 }
               />
-              <input
-                placeholder="URL"
-                value={p.url}
-                onChange={(e) =>
-                  updatePortfolio(p.id, { url: e.target.value })
-                }
-              />
+          
               <button
                 className="delete-btn"
                 onClick={() => removePortfolio(p.id)}
